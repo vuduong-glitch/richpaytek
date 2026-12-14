@@ -1,0 +1,28 @@
+{
+  "name": "richpaytek-next",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "build:production": "NEXT_PUBLIC_ALLOW_INDEX=1 next build",
+    "start": "next start -p 3100",
+    "lint": "eslint",
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:urls": "node scripts/check-urls.mjs"
+  },
+  "dependencies": {
+    "next": "^15.5.9",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^15.5.9",
+    "typescript": "^5"
+  }
+}
