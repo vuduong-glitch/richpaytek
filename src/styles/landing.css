@@ -115,9 +115,13 @@
 #rich-vn-landing .people{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 85% 10%,#1E3FA8 0%,rgba(30,63,168,0) 60%),linear-gradient(160deg,#0D2770 0%,var(--navy3) 70%);color:#fff}
 #rich-vn-landing .people::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 60px);pointer-events:none}
 #rich-vn-landing .people-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;position:relative}
-#rich-vn-landing .team-photo{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#FFF4EE 0%,#fff 50%,var(--blue) 100%);padding:34px 0 0;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-#rich-vn-landing .team-photo img{width:100%}
-#rich-vn-landing .photo-label{position:absolute;left:20px;top:20px;padding:12px 16px;border-radius:14px;background:rgba(10,31,92,.92);color:rgba(255,255,255,.75);font-size:var(--fs-11);font-weight:600;letter-spacing:.12em;line-height:1.6}
+/* CEO card: label, portrait and name are separate blocks, so nothing covers the face or the hands. */
+#rich-vn-landing .team-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(58% 48% at 50% 52%,#FFE2D1 0%,rgba(255,226,209,0) 72%),linear-gradient(180deg,#fff 0%,#FFF6F1 100%);padding:22px 22px 0;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+#rich-vn-landing .team-photo img{display:block;width:min(100%,440px);height:auto;margin:14px auto 0}
+#rich-vn-landing .photo-label{align-self:flex-start;padding:12px 16px;border-radius:14px;background:var(--navy);color:rgba(255,255,255,.78);font-size:var(--fs-11);font-weight:600;letter-spacing:.12em;line-height:1.6}
+#rich-vn-landing .ceo-tag{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:0 -22px;padding:16px 24px 18px;background:#fff;border-top:1px solid var(--line)}
+#rich-vn-landing .ceo-tag b{color:var(--navy);font-size:var(--fs-15);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#rich-vn-landing .ceo-tag span{color:var(--oh);font-size:var(--fs-11);font-weight:600;letter-spacing:.12em}
 #rich-vn-landing .photo-label b{display:block;color:#fff;font-size:var(--fs-15);letter-spacing:0}
 #rich-vn-landing .people .chip{background:rgba(239,71,37,.14);border-color:rgba(255,155,74,.4);color:#FFB08A}
 #rich-vn-landing .people h2{color:#fff}
@@ -198,8 +202,8 @@
 #rich-vn-landing .product-copy h3{font-size:var(--fs-25)}
 #rich-vn-landing .product-copy .btn{width:100%}
 #rich-vn-landing .people-grid{gap:36px}
-#rich-vn-landing .team-photo{padding-top:92px;border-radius:22px}
-#rich-vn-landing .photo-label{left:16px;top:16px}
+#rich-vn-landing .team-photo{padding:16px 16px 0;border-radius:22px}
+#rich-vn-landing .ceo-tag{margin:0 -16px;padding:14px 18px 16px}
 #rich-vn-landing .values{grid-template-columns:1fr}
 #rich-vn-landing .career-tools{flex-direction:column;align-items:flex-start}
 #rich-vn-landing .career-foot{flex-direction:column;gap:8px;padding:14px 16px}
@@ -338,3 +342,10 @@
 #rich-vn-landing .act-stack{flex:var(--r) 1 0;min-width:0;aspect-ratio:var(--r);display:flex;flex-direction:column;gap:16px}
 #rich-vn-landing .act-stack figure{flex:1 1 0;min-height:0;aspect-ratio:auto}
 @media (max-width:640px){#rich-vn-landing .act-big .act-stack{flex:none;width:100%;aspect-ratio:auto;flex-direction:row;gap:10px}#rich-vn-landing .act-big .act-stack figure{flex:var(--r) 1 0;width:auto;aspect-ratio:var(--r)}}
+
+/* Contrast fixes (QC report 14 Dec 2026, item 6c): small orange text and grey numbers on light backgrounds
+   now reach WCAG AA 4.5:1. #C9381A is the darker brand orange already used for .chip; large headings keep --o. */
+#rich-vn-landing .text-link,#rich-vn-landing #rich-vn-nav a.active,#rich-vn-landing .hero-note i,#rich-vn-landing .visual-top span:last-child,#rich-vn-landing .strip-inner i,#rich-vn-landing .service-link b,#rich-vn-landing .hero-parent a .ar,#rich-vn-landing .footer-parent i,#rich-vn-landing .hq-map{color:#C9381A}
+#rich-vn-landing .service-top .num{color:#68718A}
+#rich-vn-landing .product-tabs button span{color:#646D82}
+#rich-vn-landing .mobile-sheet .panel a.item small{color:#68718A}

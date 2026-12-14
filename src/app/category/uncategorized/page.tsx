@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import { POST } from "@/lib/post";
 
 // Kept so the URL still works, but noindex + left out of the sitemap: it is a thin WordPress archive with one post.
-export const metadata = pageMeta({ title: "Uncategorized – Rich Pay Tek", path: "/category/uncategorized/", noindex: true, hreflang: false });
+export const metadata = pageMeta({ title: "Bài viết – Rich Pay Tek", path: "/category/uncategorized/", noindex: true, hreflang: false });
 
 export default function CategoryPage() {
   return (
@@ -14,7 +14,7 @@ export default function CategoryPage() {
         <SiteHeader prefix="/" />
         <main id="rich-vn-main" className="post-main">
           <section className="post-article wrap">
-            <h1 className="post-title">Uncategorized</h1>
+            <h1 className="post-title">Bài viết</h1>
             <ul className="post-list">
               <li>
                 <a href={POST.path}>{POST.title}</a>

@@ -14,19 +14,29 @@ Same stack and conventions as the richpaymentsolutions.com rebuild: Next.js 15 A
     npm run check:seo -- http://localhost:3100
     npm run check:urls -- http://localhost:3100
 
-## Deploy to Cloudways (PHP stack, Apache)
+## Deploy to Cloudways (nginx + PHP)
 
-The Cloudways app (phpstack-1108496-6835676.cloudwaysapps.com, server 3.135.31.36) runs Apache/PHP, not Node,
-so it gets the static export:
+The Cloudways app (phpstack-1108496-6835676.cloudwaysapps.com, server 3.135.31.36) answers with nginx and does
+NOT read .htaccess (QC report 14 Dec 2026). So the static export ships with a PHP front controller:
 
+- `static-host/index.php` does what src/middleware.ts does: every redirect and 410 in REDIRECTS.md, https
+  slash redirects, /feed/ (from feed.xml) and the branded 404 (404.html with status 404).
+- `scripts/build-static.mjs` moves every page into `out/_pages/<route>/`. nginx then finds no folder for a page
+  URL and hands it to index.php, so it never makes its own http:// slash redirect.
+- It relies on the usual Cloudways nginx fallback (`try_files $uri $uri/ /index.php?$args`). Not tested on the
+  server yet: no PHP on this machine. Check right after the first upload (step 4).
+- `.htaccess` is only a front-controller rule in case the app ever runs Apache.
+
+Steps:
 1. `npm run build:static` (preview, noindex). For the live domain: `npm run build:static -- --production`.
-2. SFTP (FileZilla) to the app's `public_html/`. Back up or remove the Cloudways placeholder `index.php` there.
-3. Upload everything INSIDE `out/`, including the hidden `.htaccess` (FileZilla: Server > Force showing hidden files).
-4. Open the Cloudways URL and check /, /rich-pay-tek-tai-vo-oanh-tp-hcm/, /feed/, /sitemap.xml and a few redirects from REDIRECTS.md.
+2. FileZilla, `public_html/`: delete the old `index.html`, `index.txt`, `404/`, `category/`,
+   `rich-pay-tek-tai-vo-oanh-tp-hcm/` (or the old page folders would still win over index.php).
+3. Upload everything INSIDE `out/`, including the hidden `.htaccess` (Server > Force showing hidden files).
+4. Check: / (200), /khong-co/ (branded 404), /feed/ (RSS), /rich-pay-tek-tai-vo-oanh-tp-hcm (301 to https …/),
+   /author/x/ (410), /?p=66 (301), /wp-sitemap.xml (301).
 
-In the static export src/middleware.ts does not run: static-host/.htaccess holds the same redirects, 410s and cache
-headers. Change both together. scripts/build-static.mjs also renames the exported RSS file to out/feed.xml
-(served at /feed/ by .htaccess).
+Cloudways panel (not code): the "One moment, please..." bot check (QC item 5) is Cloudways Bot Protection;
+allow-list crawlers or switch it off for this app.
 
 ## Environment
 
