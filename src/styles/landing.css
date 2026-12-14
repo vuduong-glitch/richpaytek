@@ -104,7 +104,7 @@
 #rich-vn-landing .product-tabs button[aria-selected=true] span{color:rgba(255,255,255,.85)}
 #rich-vn-landing .product-panel{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:28px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(10,31,92,.45)}
 #rich-vn-landing .product-art{position:relative;border-radius:22px;background:radial-gradient(120% 90% at 30% 20%,#fff 0%,var(--blue) 70%);padding:28px 24px 56px;min-height:420px;display:grid;place-items:center;overflow:hidden}
-#rich-vn-landing .product-art img{max-height:380px;width:auto;filter:drop-shadow(0 24px 28px rgba(10,31,92,.22))}
+#rich-vn-landing .product-art img{height:380px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 24px 28px rgba(10,31,92,.22))}
 #rich-vn-landing .product-art span{position:absolute;left:20px;bottom:18px;padding:8px 14px;border-radius:999px;background:var(--navy);color:#fff;font-size:var(--fs-11-5);font-weight:600;letter-spacing:.12em}
 #rich-vn-landing .product-copy{padding-right:24px}
 #rich-vn-landing .product-copy h3{font-size:var(--fs-32);line-height:1.2;letter-spacing:-.02em;font-weight:700;color:var(--navy);margin-bottom:16px}
@@ -117,7 +117,7 @@
 #rich-vn-landing .people-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;position:relative}
 /* CEO card: label, portrait and name are separate blocks, so nothing covers the face or the hands. */
 #rich-vn-landing .team-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(58% 48% at 50% 52%,#FFE2D1 0%,rgba(255,226,209,0) 72%),linear-gradient(180deg,#fff 0%,#FFF6F1 100%);padding:22px 22px 0;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-#rich-vn-landing .team-photo img{display:block;width:min(100%,440px);height:auto;margin:14px auto 0}
+#rich-vn-landing .team-photo img{display:block;width:min(100%,440px);height:auto;aspect-ratio:440/500;margin:14px auto 0}
 #rich-vn-landing .photo-label{align-self:flex-start;padding:12px 16px;border-radius:14px;background:var(--navy);color:rgba(255,255,255,.78);font-size:var(--fs-11);font-weight:600;letter-spacing:.12em;line-height:1.6}
 #rich-vn-landing .ceo-tag{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:0 -22px;padding:16px 24px 18px;background:#fff;border-top:1px solid var(--line)}
 #rich-vn-landing .ceo-tag b{color:var(--navy);font-size:var(--fs-15);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
@@ -197,7 +197,7 @@
 #rich-vn-landing .product-tabs button{justify-content:space-between;border-radius:14px}
 #rich-vn-landing .product-panel{padding:14px;gap:24px;border-radius:22px}
 #rich-vn-landing .product-art{min-height:260px;padding:18px 14px 50px}
-#rich-vn-landing .product-art img{max-height:240px}
+#rich-vn-landing .product-art img{height:240px}
 #rich-vn-landing .product-copy{padding:0 6px 8px}
 #rich-vn-landing .product-copy h3{font-size:var(--fs-25)}
 #rich-vn-landing .product-copy .btn{width:100%}
