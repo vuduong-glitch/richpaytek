@@ -26,6 +26,9 @@ including the version without a trailing slash. next.config.ts sets skipTrailing
 | Page URL without trailing slash | 301 to the slash version (query string kept) |
 | /wp-json/..., /wp-admin/..., /wp-login.php, /xmlrpc.php | 404 |
 
+Static export on Cloudways (npm run build:static): the same rules are in static-host/.htaccess, copied to out/.htaccess.
+Keep src/middleware.ts and static-host/.htaccess in step.
+
 Must be set at the host or Cloudflare (not in the app): www -> apex (live already does this, 301), http -> https.
 Middleware needs a host that runs Next.js middleware. With a pure static export, move these rules to Cloudflare Redirect Rules.
 

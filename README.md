@@ -9,8 +9,24 @@ Same stack and conventions as the richpaymentsolutions.com rebuild: Next.js 15 A
     npm run dev                      # http://localhost:3100
     npm run build && npm start       # preview build: robots.txt Disallow: / and noindex on every page
     npm run build:production         # real build: NEXT_PUBLIC_ALLOW_INDEX=1 (only for the live domain)
+    npm run build:static             # Cloudways PHP stack: plain HTML in out/ + out/.htaccess (noindex preview)
+    npm run build:static -- --production   # same, indexable, for richpaytek.com
     npm run check:seo -- http://localhost:3100
     npm run check:urls -- http://localhost:3100
+
+## Deploy to Cloudways (PHP stack, Apache)
+
+The Cloudways app (phpstack-1108496-6835676.cloudwaysapps.com, server 3.135.31.36) runs Apache/PHP, not Node,
+so it gets the static export:
+
+1. `npm run build:static` (preview, noindex). For the live domain: `npm run build:static -- --production`.
+2. SFTP (FileZilla) to the app's `public_html/`. Back up or remove the Cloudways placeholder `index.php` there.
+3. Upload everything INSIDE `out/`, including the hidden `.htaccess` (FileZilla: Server > Force showing hidden files).
+4. Open the Cloudways URL and check /, /rich-pay-tek-tai-vo-oanh-tp-hcm/, /feed/, /sitemap.xml and a few redirects from REDIRECTS.md.
+
+In the static export src/middleware.ts does not run: static-host/.htaccess holds the same redirects, 410s and cache
+headers. Change both together. scripts/build-static.mjs also renames the exported RSS file to out/feed.xml
+(served at /feed/ by .htaccess).
 
 ## Environment
 
@@ -35,8 +51,9 @@ Same stack and conventions as the richpaymentsolutions.com rebuild: Next.js 15 A
 
 ## Forms and email
 
-The live site has no forms. The only actions are mailto links to hr@richpaytek.com (one carries the subject
-"Ứng tuyển Nhân Viên Kinh Doanh Ca Đêm") and tel:+84773477424. They are kept as links. They open the visitor's own
+The live site has no forms. The only actions are mailto links to hr@richpaytek.com and tel:+84773477424. They are kept as links.
+The live recruitment section (menu item "Tuyển dụng", hero button "Gia nhập đội ngũ", section 05 and the
+"Nhân Viên Kinh Doanh Ca Đêm" job popup) is left out of this rebuild on purpose (decided 14 Dec 2026). They open the visitor's own
 mail or phone app and send nothing by themselves. Live endpoints: none (no form handler, no admin-ajax form posts).
 
 ## Tracking, consent, Search Console

@@ -1,0 +1,86 @@
+# Apache config for the static export (npm run build:static) on the Cloudways PHP stack.
+# scripts/postexport.mjs copies this file into out/. Upload it together with the rest of out/.
+# Same rules as src/middleware.ts (Node host). Keep both in step; see REDIRECTS.md.
+
+Options -Indexes
+DirectoryIndex index.html
+# Apache's own slash redirect sends visitors to http:// behind the Cloudways proxy.
+# The rewrite rule at the end adds the slash with https instead.
+DirectorySlash Off
+
+AddType font/woff2 .woff2
+AddType image/webp .webp
+
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  # Hashed build files never change: cache for a year.
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  # Fonts and images have fixed names: cache for a week.
+  <If "%{REQUEST_URI} =~ m#^/(fonts|images)/#">
+    Header set Cache-Control "public, max-age=604800"
+  </If>
+  # HTML: browsers revalidate every time; shared caches (CDN) keep a page at most 5 minutes.
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=0, s-maxage=300, stale-while-revalidate=60"
+  </FilesMatch>
+  # Preview builds are never indexed (the pages also carry meta robots noindex).
+  # Remove this line only when the production build goes live on richpaytek.com.
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # www -> bare domain (one hop, straight to HTTPS).
+  RewriteCond %{HTTP_HOST} ^www\.richpaytek\.com$ [NC]
+  RewriteRule ^ https://richpaytek.com%{REQUEST_URI} [L,R=301]
+
+  # Force HTTPS (Cloudways and Cloudflare terminate TLS in front of Apache).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Old WordPress image URLs -> /images/<file>. Size variants of hq-vn -> the full image.
+  RewriteRule ^wp-content/uploads/2026/12/hq-vn-(225x300|768x1024)\.webp$ https://%{HTTP_HOST}/images/hq-vn.webp [L,R=301]
+  RewriteCond %{DOCUMENT_ROOT}/images/$1 -f
+  RewriteRule ^wp-content/uploads/2026/12/([^/]+)$ https://%{HTTP_HOST}/images/$1 [L,R=301]
+
+  # Author archives: 410 Gone.
+  RewriteRule ^author(/.*)?$ - [G,L]
+
+  # WordPress query-string URLs on the homepage (QSD drops the old query string).
+  RewriteCond %{QUERY_STRING} (^|&)page_id=13(&|$)
+  RewriteRule ^$ https://%{HTTP_HOST}/ [L,R=301,QSD]
+  RewriteCond %{QUERY_STRING} (^|&)p=66(&|$)
+  RewriteRule ^$ https://%{HTTP_HOST}/rich-pay-tek-tai-vo-oanh-tp-hcm/ [L,R=301,QSD]
+  RewriteCond %{QUERY_STRING} (^|&)cat=1(&|$)
+  RewriteRule ^$ https://%{HTTP_HOST}/category/uncategorized/ [L,R=301,QSD]
+  RewriteCond %{QUERY_STRING} (^|&)(author|s)=
+  RewriteRule ^$ https://%{HTTP_HOST}/ [L,R=301,QSD]
+
+  # Old feeds -> the one RSS feed.
+  RewriteRule ^(comments|rich-pay-tek-tai-vo-oanh-tp-hcm|category/uncategorized)/feed/?$ https://%{HTTP_HOST}/feed/ [L,R=301]
+  # /feed/ is served from feed.xml (the export writes it as one file).
+  RewriteRule ^feed$ https://%{HTTP_HOST}/feed/ [L,R=301]
+  RewriteRule ^feed/$ /feed.xml [L,T=application/rss+xml]
+
+  # Old WordPress sitemaps -> /sitemap.xml
+  RewriteRule ^wp-sitemap(-[a-z0-9-]+)?\.xml$ https://%{HTTP_HOST}/sitemap.xml [L,R=301]
+  # Old date archive and paged home -> home
+  RewriteRule ^(2026/[0-9]{2}|page/[0-9]+)/?$ https://%{HTTP_HOST}/ [L,R=301]
+  # Favicon (live: temporary redirect to the 150px icon)
+  RewriteRule ^favicon\.ico$ https://%{HTTP_HOST}/images/favicon-192-150x150.png [L,R=307]
+
+  # WordPress system paths: 404 straight away, no slash redirect first.
+  RewriteRule ^(wp-json|wp-admin|wp-login\.php|xmlrpc\.php) - [R=404,L]
+
+  # trailingSlash: true -> add the slash to page URLs (not to files), query string kept.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]+$
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1/ [L,R=301]
+</IfModule>
+
+ErrorDocument 404 /404.html
