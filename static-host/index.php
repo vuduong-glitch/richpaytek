@@ -19,7 +19,11 @@ $query = $_SERVER['QUERY_STRING'] ?? '';
 parse_str($query, $q);
 $root = __DIR__;
 
-if (!ALLOW_INDEX) header('X-Robots-Tag: noindex, nofollow');
+// Only richpaytek.com may be indexed. Any other host that reaches this app (the phpstack-…cloudwaysapps.com
+// address, a preview domain) is always noindex, even on the production build, so Google never sees a duplicate.
+$bareHost = strtolower(preg_replace('/:\d+$/', '', $host));
+$isLiveHost = in_array($bareHost, ['richpaytek.com', 'www.richpaytek.com'], true);
+if (!ALLOW_INDEX || !$isLiveHost) header('X-Robots-Tag: noindex, nofollow');
 
 function go(string $to, int $code = 301): void {
   global $base;
