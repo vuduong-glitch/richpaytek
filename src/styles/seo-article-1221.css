@@ -1,0 +1,7 @@
+/* Chỉ cho 3 bài SEO website tuần 21/12/2026: bảng cuộn ngang trên điện thoại, danh sách số, khoảng cách đoạn đầu. */
+#rich-vn-landing.is-post .post-content .post-table-wrap{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px}
+#rich-vn-landing.is-post .post-content table{display:table;width:100%;border-collapse:collapse;font-size:var(--fs-15,15px)}
+#rich-vn-landing.is-post .post-content th,#rich-vn-landing.is-post .post-content td{text-align:left;vertical-align:top;border:1px solid var(--line);padding:10px 12px}
+#rich-vn-landing.is-post .post-content th{background:var(--tint);font-weight:700;color:var(--navy)}
+#rich-vn-landing.is-post .post-content ol{display:block;margin:0 0 16px;padding-left:24px}
+#rich-vn-landing.is-post .post-content ol li{display:list-item;margin:0 0 6px}
