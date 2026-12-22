@@ -5,6 +5,7 @@ import JsonLd from "@/components/json-ld";
 import { pageMeta } from "@/lib/seo";
 import { seoArticle1221, SEO_1221_PUBLISHED, SEO_1221_DATE_DISPLAY } from "@/lib/seo-articles-1221";
 import "@/styles/seo-article-1221.css";
+import { RelatedArticles1222 } from "@/components/internal-links-1222";
 
 // Bài SEO website tuần 21/12/2026 (W1). Anh Vinh đã duyệt đăng.
 const PATH = "/hanh-trinh-khach-hang-san-pham-cong-ty-fintech-tp-hcm/";
@@ -92,6 +93,7 @@ export default function Page() {
               </div>
               <h2>{"Tìm hiểu hệ sinh thái giải pháp của RICH PAY TEK"}</h2>
               <p>{"Quý đối tác muốn tìm hiểu cách các sản phẩm RICH kết nối trong một hệ sinh thái có thể xem tại "}<a href="/">{"trang chủ RICH PAY TEK"}</a>{" hoặc đọc thêm về "}<a href="/rich-pay-tek-tai-vo-oanh-tp-hcm/">{"văn phòng RICH PAY TEK tại Võ Oanh, TP. Hồ Chí Minh"}</a>{". Để kết nối với RICH PAY TEK, vui lòng dùng thông tin trên website."}</p>
+              <RelatedArticles1222 current="/hanh-trinh-khach-hang-san-pham-cong-ty-fintech-tp-hcm/" />
             </div>
           </article>
         </main>

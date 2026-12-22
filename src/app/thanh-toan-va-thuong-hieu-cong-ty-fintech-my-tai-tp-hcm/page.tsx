@@ -5,6 +5,7 @@ import JsonLd from "@/components/json-ld";
 import { pageMeta } from "@/lib/seo";
 import { seoArticle1221, SEO_1221_PUBLISHED, SEO_1221_DATE_DISPLAY } from "@/lib/seo-articles-1221";
 import "@/styles/seo-article-1221.css";
+import { RelatedArticles1222 } from "@/components/internal-links-1222";
 
 // Bài SEO website tuần 21/12/2026 (W3). Anh Vinh đã duyệt đăng.
 const PATH = "/thanh-toan-va-thuong-hieu-cong-ty-fintech-my-tai-tp-hcm/";
@@ -91,6 +92,7 @@ export default function Page() {
               </div>
               <h2>{"Tìm hiểu mô hình giải pháp và thương hiệu của RICH PAY TEK"}</h2>
               <p>{"Quý đối tác muốn tìm hiểu cách RICH kết nối giải pháp thanh toán với marketing, thiết kế và in ấn cho doanh nghiệp tại Mỹ có thể xem "}<a href="/">{"hệ sinh thái giải pháp trên trang chủ RICH PAY TEK"}</a>{" và thông tin "}<a href="/rich-pay-tek-tai-vo-oanh-tp-hcm/">{"văn phòng RICH PAY TEK tại Võ Oanh, TP. Hồ Chí Minh"}</a>{", hoặc truy cập website công ty mẹ "}<a href="https://richpaymentsolutions.com/">{"RICH Payment Solutions"}</a>{"."}</p>
+              <RelatedArticles1222 current="/thanh-toan-va-thuong-hieu-cong-ty-fintech-my-tai-tp-hcm/" />
             </div>
           </article>
         </main>

@@ -5,6 +5,7 @@ import JsonLd from "@/components/json-ld";
 import { pageMeta } from "@/lib/seo";
 import { seoArticle1221, SEO_1221_PUBLISHED, SEO_1221_DATE_DISPLAY } from "@/lib/seo-articles-1221";
 import "@/styles/seo-article-1221.css";
+import { RelatedArticles1222 } from "@/components/internal-links-1222";
 
 // Bài SEO website tuần 21/12/2026 (W2). Anh Vinh đã duyệt đăng.
 const PATH = "/van-hanh-doanh-nghiep-dich-vu-cong-ty-cong-nghe-tai-chinh-viet-nam/";
@@ -94,6 +95,7 @@ export default function Page() {
               </div>
               <h2>{"Kết nối với RICH PAY TEK để tìm hiểu giải pháp vận hành"}</h2>
               <p>{"Quý đối tác muốn tìm hiểu cách POS tích hợp thanh toán và hỗ trợ kỹ thuật 24/7 hỗ trợ vận hành doanh nghiệp có thể khám phá "}<a href="/">{"hệ sinh thái giải pháp trên trang chủ RICH PAY TEK"}</a>{" hoặc xem thông tin "}<a href="/rich-pay-tek-tai-vo-oanh-tp-hcm/">{"văn phòng RICH PAY TEK tại Võ Oanh, TP. Hồ Chí Minh"}</a>{"."}</p>
+              <RelatedArticles1222 current="/van-hanh-doanh-nghiep-dich-vu-cong-ty-cong-nghe-tai-chinh-viet-nam/" />
             </div>
           </article>
         </main>

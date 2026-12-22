@@ -6,6 +6,7 @@ import JsonLd from "@/components/json-ld";
 import { pageMeta } from "@/lib/seo";
 import { POST } from "@/lib/post";
 import { SITE_URL, abs } from "@/lib/site";
+import { VoOanhArticles1222 } from "@/components/internal-links-1222";
 
 export const metadata = pageMeta({ title: POST.seoTitle, description: POST.description, path: POST.path, type: "article", publishedTime: POST.datePublished });
 
@@ -52,6 +53,7 @@ export default function PostPage() {
             <img className="post-hero" src={POST.image.src} srcSet="/images/hq-vn-480.webp 480w, /images/hq-vn.webp 780w" sizes="(max-width: 800px) 92vw, 720px" width={POST.image.width} height={POST.image.height} alt={POST.image.alt} fetchPriority="high" decoding="async" />
             <div className="post-content">
               <PostBody />
+              <VoOanhArticles1222 />
             </div>
           </article>
         </main>

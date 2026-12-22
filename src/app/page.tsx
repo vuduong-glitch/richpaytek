@@ -5,6 +5,7 @@ import LandingEnhancer from "@/components/landing/LandingEnhancer";
 import JsonLd from "@/components/json-ld";
 import { pageMeta } from "@/lib/seo";
 import { ORG, WEBSITE } from "@/lib/schema";
+import { HomeArticles1222 } from "@/components/internal-links-1222";
 
 // Title is the live title. The description is new (the live page has none): text per SEO-relayed approval 14/12 9:53.
 export const metadata = pageMeta({
@@ -20,6 +21,7 @@ export default function Home() {
       <div id="rich-vn-landing" lang="vi" className="is-home">
         <SiteHeader prefix="" />
         <LandingMain />
+        <HomeArticles1222 />
         <SiteFooter prefix="" />
       </div>
       <LandingEnhancer />
