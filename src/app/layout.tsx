@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     ],
     apple: "/images/favicon-192.png",
   },
+  // Google Search Console ownership. Also verified by public/google3af998beafe66a6c.html: keep both.
+  verification: { google: "YTPvoug44nAfjX_kvTbwYCOF6X8UwKdf0TouHs64ghA" },
   other: { "msapplication-TileImage": "/images/favicon-192.png" },
 };
 
